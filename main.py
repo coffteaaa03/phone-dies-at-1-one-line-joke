@@ -12,6 +12,10 @@ ENTRY = "My phone died at 1% while texting my boss 'sorry, running late' — so 
 
 
 def main() -> None:
+    # Fail fast if the entry ever breaks the gate (1 line, 1-140 chars):
+    # a silent invalid write would fail grading with no clue why.
+    if "\n" in ENTRY or not 1 <= len(ENTRY) <= 140:
+        raise ValueError("entry must be one line of 1-140 characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
